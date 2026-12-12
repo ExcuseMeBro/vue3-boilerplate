@@ -122,7 +122,7 @@ Example session response:
 }
 ```
 
-Tokens are stored under `auth.accessToken` and `auth.refreshToken` in localStorage. Call `fetchCurrentUser()` to restore the profile after a reload. A 401 clears stored tokens and dispatches `auth:unauthorized`; there is no automatic refresh or replay. Token presence is not proof of validity. Use HTTPS and evaluate server-managed HttpOnly cookies for production applications exposed to XSS risk.
+Tokens are stored under `auth.accessToken` and `auth.refreshToken` in localStorage. Call `fetchCurrentUser()` to restore the profile after a reload. A 401 clears stored tokens and dispatches `auth:unauthorized` after the response body is parsed. Return valid JSON when setting `Content-Type: application/json`: empty or malformed JSON throws before cleanup. There is no automatic refresh or replay. Token presence is not proof of validity. Use HTTPS and evaluate server-managed HttpOnly cookies for production applications exposed to XSS risk.
 
 ## Languages, styling and forms
 

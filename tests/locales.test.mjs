@@ -9,10 +9,15 @@ function messageShape(messages) {
     Object.entries(messages).map(([key, value]) => {
       if (typeof value !== 'string') return [key, messageShape(value)]
       assert.ok(value.trim(), `Missing text: ${key}`)
-      return [key, [...value.matchAll(/\{(\w+)\}/g)].map((match) => match[1]).sort()]
+      const matches = value.matchAll(/\{\s*([\w$-]+)\s*\}/g)
+      return [key, Array.from(matches, (match) => match[1]).sort()]
     }),
   )
 }
+
+test('detects hyphenated named placeholders', () => {
+  assert.deepEqual(messageShape({ hello: 'Hi {user-name}' }), { hello: ['user-name'] })
+})
 
 for (const [locale, messages] of Object.entries({ ru, uz })) {
   test(`${locale} matches the English keys and interpolation parameters`, () => {
