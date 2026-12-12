@@ -10,9 +10,9 @@ const messages = {
   uz,
 } as const
 
-export type SupportedLocale = keyof typeof messages
-export const supportedLocales = Object.keys(messages) as SupportedLocale[]
-export const defaultLocale: SupportedLocale = 'en'
+type SupportedLocale = keyof typeof messages
+const supportedLocales = Object.keys(messages) as SupportedLocale[]
+const defaultLocale: SupportedLocale = 'en'
 
 function isSupportedLocale(locale: string | null | undefined): locale is SupportedLocale {
   return supportedLocales.includes(locale as SupportedLocale)
@@ -38,7 +38,9 @@ const i18n = createI18n({
   messages,
 })
 
-export function setLocale(locale: SupportedLocale) {
+export function setLocale(locale: string) {
+  if (!isSupportedLocale(locale)) return
+
   i18n.global.locale.value = locale
   localStorage.setItem('locale', locale)
   document.documentElement.lang = locale

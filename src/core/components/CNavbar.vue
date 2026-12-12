@@ -29,15 +29,6 @@
     <div class="navbar-end gap-2">
       <CLanguageSwitcher class="hidden sm:block" />
       <CThemeSwitcher />
-      <button type="button" class="btn btn-ghost btn-circle" :aria-label="t('nav.search')">
-        <span aria-hidden="true">⌕</span>
-      </button>
-      <button type="button" class="btn btn-ghost btn-circle" :aria-label="t('nav.notifications')">
-        <div class="indicator">
-          <span aria-hidden="true">🔔</span>
-          <span class="badge badge-primary badge-xs indicator-item"></span>
-        </div>
-      </button>
     </div>
   </nav>
 </template>

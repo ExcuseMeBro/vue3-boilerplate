@@ -11,15 +11,14 @@
 </template>
 
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import { changeLocale, getLocale } from '@/utils/index'
+import { setLocale } from '@/core/plugins/i18n'
 
-const { t } = useI18n()
-const lang = ref(getLocale())
-
-watch(lang, (value) => {
-  changeLocale(value)
+const { t, locale } = useI18n()
+const lang = computed({
+  get: () => locale.value,
+  set: setLocale,
 })
 </script>
