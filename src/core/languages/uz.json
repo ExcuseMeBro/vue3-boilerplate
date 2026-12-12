@@ -6,9 +6,7 @@
   "nav": {
     "home": "Bosh sahifa",
     "form": "Forma validatsiyasi",
-    "openMenu": "Menyuni ochish",
-    "search": "Qidirish",
-    "notifications": "Bildirishnomalar"
+    "openMenu": "Menyuni ochish"
   },
   "home": {
     "title": "Vue 3 bilan tezroq yarating",
@@ -18,11 +16,10 @@
     "maskedInput": "Maskali input namunasi"
   },
   "form": {
-    "title": "Hisob yaratish",
+    "title": "Formani tekshirish",
     "country": "Davlat",
-    "submit": "Hisob yaratish",
-    "pleaseWait": "Iltimos, kuting! Hisobingiz yaratilmoqda.",
-    "success": "Muvaffaqiyatli! Hisobingiz yaratildi.",
+    "submit": "Tekshirish",
+    "success": "Ma’lumotlar to‘g‘ri. Hisob yaratilmadi.",
     "fields": {
       "username": "Foydalanuvchi nomi",
       "email": "Email",
@@ -61,7 +58,6 @@
     "email": "{field} to‘g‘ri email manzil bo‘lishi kerak.",
     "minValue": "{field} qiymati juda kichik.",
     "maxValue": "{field} qiymati juda katta.",
-    "excluded": "Bu qiymatga ruxsat berilmagan.",
     "countryExcluded": "Bu hududdagi foydalanuvchilarga ruxsat berilmagan.",
     "passwordMismatch": "Parollar mos emas.",
     "invalid": "{field} noto‘g‘ri."

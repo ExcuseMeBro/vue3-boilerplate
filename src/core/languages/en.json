@@ -6,9 +6,7 @@
   "nav": {
     "home": "Home",
     "form": "Form validation",
-    "openMenu": "Open menu",
-    "search": "Search",
-    "notifications": "Notifications"
+    "openMenu": "Open menu"
   },
   "home": {
     "title": "Build faster with Vue 3",
@@ -18,11 +16,10 @@
     "maskedInput": "Masked input example"
   },
   "form": {
-    "title": "Create account",
+    "title": "Form validation",
     "country": "Country",
-    "submit": "Create account",
-    "pleaseWait": "Please wait! Your account is being created.",
-    "success": "Success! Your account has been created.",
+    "submit": "Validate form",
+    "success": "Valid input. No account was created.",
     "fields": {
       "username": "Username",
       "email": "Email",
@@ -61,7 +58,6 @@
     "email": "{field} must be a valid email address.",
     "minValue": "{field} is too low.",
     "maxValue": "{field} is too high.",
-    "excluded": "This value is not allowed.",
     "countryExcluded": "Users from this location are not allowed.",
     "passwordMismatch": "Passwords do not match.",
     "invalid": "{field} is invalid."

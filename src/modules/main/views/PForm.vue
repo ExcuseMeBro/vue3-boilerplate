@@ -3,14 +3,15 @@
     <vee-form
       class="card w-full max-w-md border border-base-300 bg-base-100 shadow-xl"
       :validation-schema="schema"
-      :initial-values="userData"
-      @submit="register"
+      :initial-values="{ country: 'USA' }"
+      @input="validated = false"
+      @submit="validated = true"
     >
       <div class="card-body">
         <h1 class="card-title text-2xl">{{ t('form.title') }}</h1>
 
-        <div v-if="alertMessage" class="alert" :class="alertVariant" role="alert">
-          <span>{{ alertMessage }}</span>
+        <div v-if="validated" class="alert alert-success" role="status">
+          <span>{{ t('form.success') }}</span>
         </div>
 
         <FInput v-for="field in formFields" :key="field.name" :attrs="field" />
@@ -29,45 +30,36 @@
           </span>
         </label>
 
-        <button :disabled="isSubmitting" class="btn btn-primary mt-3 w-full" type="submit">
-          <span v-if="isSubmitting" class="loading loading-spinner loading-sm"></span>
+        <button class="btn btn-primary mt-3 w-full" type="submit">
           {{ t('form.submit') }}
         </button>
-
-        <pre v-if="form" class="mt-4 overflow-auto rounded-box bg-base-200 p-4 text-xs">{{ form }}</pre>
       </div>
     </vee-form>
   </main>
 </template>
 
 <script setup lang="ts">
-import { computed, reactive, ref } from 'vue'
+import { ErrorMessage, Field as VeeField, Form as VeeForm } from 'vee-validate'
+import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import FInput from '@/core/components/common/form/FInput.vue'
 import type { IFormField } from '@/core/models'
-import type { IForm } from '@/modules/main/models/form'
+import '@/core/plugins/veeValidation'
 
 const { t } = useI18n()
 
-const schema = reactive({
+const schema = {
   username: 'required|min:3|max:50|alpha_spaces',
   email: 'required|min:3|max:50|email',
   age: 'required|min_value:1|max_value:100',
   password: 'required|min:8',
   password_confirmation: 'password_mismatch:@password',
   country: 'required|country_excluded:Africa',
-})
+}
 
-const userData = reactive({
-  country: 'USA',
-})
 const countries = ['USA', 'Mexico', 'Germany', 'Africa']
-
-const isSubmitting = ref(false)
-const alertVariant = ref('alert-info')
-const alertMessage = ref('')
-const form = ref<IForm | null>(null)
+const validated = ref(false)
 
 const formFields = computed<IFormField[]>(() => [
   {
@@ -102,15 +94,4 @@ const formFields = computed<IFormField[]>(() => [
     label: t('form.fields.passwordConfirmation'),
   },
 ])
-
-function register(values: IForm) {
-  isSubmitting.value = true
-  alertVariant.value = 'alert-info'
-  alertMessage.value = t('form.pleaseWait')
-
-  form.value = values
-  alertVariant.value = 'alert-success'
-  alertMessage.value = t('form.success')
-  isSubmitting.value = false
-}
 </script>

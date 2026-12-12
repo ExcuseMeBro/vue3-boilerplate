@@ -6,7 +6,6 @@ declare module 'vue-router' {
   interface RouteMeta {
     layout?: 'default'
     requiresAuth?: boolean
-    guestOnly?: boolean
   }
 }
 
@@ -28,10 +27,8 @@ const router = createRouter({
   scrollBehavior: () => ({ top: 0 }),
 })
 
-router.beforeEach(async (to) => {
-  const authStore = useAuthStore()
-
-  if (to.meta.requiresAuth && !authStore.isAuthenticated) {
+router.beforeEach((to) => {
+  if (to.meta.requiresAuth && !useAuthStore().isAuthenticated) {
     return { name: 'PMain' }
   }
 

@@ -19,6 +19,7 @@
 </template>
 
 <script setup lang="ts">
+import { ErrorMessage, Field as VeeField } from 'vee-validate'
 import type { IFormField } from '@/core/models'
 
 interface Props {
